@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Мой бюджет</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- ============ HEADER ============ -->
+    <header class="topbar">
+      <div class="topbar__title">
+        <h1>Мой бюджет</h1>
+        <p>Учёт доходов и расходов</p>
+      </div>
+
+      <div class="topbar__stats">
+        <div class="stat stat--balance">
+          <span class="stat__label">Текущий баланс</span>
+          <span class="stat__value" id="statBalance">0 ₽</span>
+          <span class="stat__delta stat__delta--up" id="statBalanceDelta"></span>
+        </div>
+        <div class="stat stat--income">
+          <span class="stat__label">Доходы</span>
+          <span class="stat__value" id="statIncome">0 ₽</span>
+          <span class="stat__delta stat__delta--up" id="statIncomeDelta"></span>
+        </div>
+        <div class="stat stat--expense">
+          <span class="stat__label">Расходы</span>
+          <span class="stat__value" id="statExpense">0 ₽</span>
+          <span class="stat__delta stat__delta--down" id="statExpenseDelta"></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ============ TOOLBAR ============ -->
+    <div class="toolbar">
+      <select id="monthFilter" class="control control--select"></select>
+      <select id="typeFilter" class="control control--select">
+        <option value="all">Все типы</option>
+        <option value="income">Доходы</option>
+        <option value="expense">Расходы</option>
+      </select>
+      <button id="openFormBtn" class="btn btn--primary">+ Операция</button>
+    </div>
+
+    <!-- ============ MAIN GRID ============ -->
+    <main class="grid">
+
+      <!-- ---- transactions ---- -->
+      <section class="card card--transactions">
+        <h2 class="card__title">Операции</h2>
+
+        <table class="tx-table">
+          <thead>
+            <tr>
+              <th>Дата</th>
+              <th>Описание</th>
+              <th>Категория</th>
+              <th class="tx-table__amount-head">Сумма</th>
+            </tr>
+          </thead>
+          <tbody id="txTableBody"></tbody>
+        </table>
+
+        <p class="empty-state" id="emptyState" hidden>Пока нет операций за этот период. Добавьте первую.</p>
+
+        <button id="showMoreBtn" class="btn btn--ghost btn--block">Показать ещё ▾</button>
+      </section>
+
+      <!-- ---- right column ---- -->
+      <aside class="side">
+
+        <section class="card">
+          <div class="card__header">
+            <h2 class="card__title">Расходы по категориям</h2>
+          </div>
+
+          <div class="donut-wrap">
+            <svg id="donutChart" viewBox="0 0 200 200" class="donut"></svg>
+            <div class="donut-center">
+              <span id="donutTotal">0 ₽</span>
+              <span>Всего расходов</span>
+            </div>
+          </div>
+
+          <ul class="legend" id="legendList"></ul>
+        </section>
+
+        <section class="card" id="formCard">
+          <h2 class="card__title">Новая операция</h2>
+
+          <form id="txForm">
+            <div class="field-row">
+              <div class="field">
+                <label for="fType">Тип</label>
+                <select id="fType" class="control">
+                  <option value="expense">↓ Расход</option>
+                  <option value="income">↑ Доход</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fAmount">Сумма</label>
+                <input type="number" id="fAmount" class="control" min="0" step="1" placeholder="0" required>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="fCategory">Категория</label>
+                <select id="fCategory" class="control" required></select>
+              </div>
+              <div class="field">
+                <label for="fDate">Дата</label>
+                <input type="date" id="fDate" class="control" required>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="fComment">Комментарий</label>
+              <textarea id="fComment" class="control" rows="2" placeholder="Комментарий (необязательно)"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn--primary btn--block">Добавить операцию</button>
+          </form>
+        </section>
+
+      </aside>
+    </main>
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>
